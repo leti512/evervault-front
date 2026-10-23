@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evervault Front</title>
+    <script src="https://js.evervault.com/v2"></script>
+    
+  </head>
+  <body>
+    <main class="container">
+      <h1>Evervault Front</h1>
+      <p id="status" class="status">Cargando script de Evervault…</p>
+
+      <section class="card">
+        <h2>Cifrar un texto</h2>
+        <form id="encrypt-form">
+          <input id="plain-text" type="text" placeholder="Escribe algo sensible" required />
+          <button type="submit">Cifrar</button>
+        </form>
+        <pre id="encrypt-output"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Formulario de tarjeta (UI Components)</h2>
+        <div id="card-form"></div>
+        <button id="pay-button" type="button">Pagar</button>
+        <pre id="card-output"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
