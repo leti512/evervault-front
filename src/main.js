@@ -10,10 +10,17 @@ const plainTextInput = document.getElementById('plain-text');
 const encryptOutput = document.getElementById('encrypt-output');
 const cardOutput = document.getElementById('card-output');
 const payButton = document.getElementById('pay-button');
+const checkoutOutput = document.getElementById('checkout-output');
+const stateInput = document.getElementById('state');
 
 function setStatus(message, type = 'info') {
   statusEl.textContent = message;
   statusEl.dataset.type = type;
+}
+
+function fourDigitYear(year) {
+  const century = String(new Date().getFullYear()).slice(0, 2);
+  return `${century}${year ?? ''}`;
 }
 
 async function handleSubmit(card) {
@@ -23,16 +30,64 @@ async function handleSubmit(card) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'api-key-access': '737b9a705944e83085e5ab67cd95914375ca077149b7b718ab81f1c961d56648'
       },
       body: JSON.stringify({
-        number: card.values.card.number,
-        expiry: card.values.card.expiry,
-        cvc: card.values.card.cvc,
+        formData: {
+          external_user_id: '26574460',
+          code: 'card',
+          amount: 10,
+          currency: 'USD',
+          country: 'SV',
+          document: 'ROMA900101H',
+          documentType: 'DUI',
+          firstname: 'TestSV',
+          lastname: 'Test',
+          city: 'CDMX',
+          postal_code: '70429900',
+          fullNumber: '5037373537',
+          email: 'SV123456@gmail.com',
+          neighborhood: 'Esperanza',
+          state: stateInput.value || 'Cuauthemoc',
+          street: 'Av. Benito Juarez',
+          house_number: 140000,
+          client_ip: '201.141.114.78',
+          card_number: card.values.card.number,
+          exp_month: card.values.card.expiry.month,
+          exp_year: fourDigitYear(card.values.card.expiry.year),
+          cvv: card.values.card.cvc,
+        },
+        original_amount: 1,
+        idPage: '64da6f17eb1a8829648be034',
+        idPspPage: '6973ba41858fd9d439c21ec4',
+        idPaymentMethod: '6973bfc3858fd9d439c21ed5',
+        idPsp: '4506',
+        userId: '26574456',
+        integration: 'CRM_PILOT',
       }),
     });
-    cardOutput.textContent = `Checkout: ${response.status} ${response.statusText}`;
+    const rawBody = await response.text();
+    let body;
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      body = rawBody;
+    }
+
+    checkoutOutput.textContent = JSON.stringify(
+      {
+        ok: response.ok,
+        status: response.status,
+        statusText: response.statusText,
+        url: response.url,
+        headers: Object.fromEntries(response.headers.entries()),
+        body,
+      },
+      null,
+      2,
+    );
   } catch (error) {
-    cardOutput.textContent = `Error en checkout: ${error.message}`;
+    checkoutOutput.textContent = `Error en checkout: ${error.message}`;
   }
 }
 

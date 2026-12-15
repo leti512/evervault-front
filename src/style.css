@@ -54,6 +54,13 @@ button {
   cursor: pointer;
 }
 
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+
 #pay-button {
   margin-top: 12px;
 }
